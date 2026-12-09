@@ -14,8 +14,10 @@ Design (one Dijkstra per distinct source, early stop):
 import os
 from heapq import heappop, heappush
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# Mount points: in the Docker sandbox these are the real /input and /output;
+# the process driver stands them in through env vars, so honour those first.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 INF = 1 << 62
 
